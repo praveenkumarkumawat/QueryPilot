@@ -62,6 +62,10 @@ local_settings.py
 db.sqlite3
 db.sqlite3-journal
 
+# Generated QueryPilot sample database
+/backend/sample.db
+/backend/sample.db-*
+
 # Flask stuff:
 instance/
 .webassets-cache
