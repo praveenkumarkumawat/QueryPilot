@@ -6,3 +6,4 @@ pytest
 httpx
 sqlalchemy
 openai>=2,<3
+sqlglot>=30,<31

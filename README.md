@@ -103,3 +103,30 @@ draft without validating or executing it. Backend code can call `generate_sql(qu
 with the result of `read_sqlite_schema(path)`.
 
 The automated tests use a real sample schema and simulated model responses.
+
+## Validate and run a read-only query
+
+From `backend`, install the updated requirements and create the sample database if needed.
+The runner works locally without an OpenAI API key.
+
+```sh
+python -m pip install -r requirements.txt
+python sample_data.py
+python -m app.services.sql_execution "SELECT status, COUNT(*) AS orders FROM orders GROUP BY status"
+```
+
+The runner checks for a single SQLite `SELECT` statement, including queries with CTEs or
+set operations. SQLite opens the database read-only and allows reads from ordinary tables
+and a defined set of functions for aggregation, dates, text, and window calculations.
+The command exits with an error when SQLite rejects the query or interrupts it at the
+two-second execution limit.
+
+Results are JSON with `columns`, `rows`, and `truncated`. The runner returns up to 200 rows
+and sets `truncated` if more rows were available. Add `ORDER BY` when the order matters.
+Queries are limited to 16 KiB and SQLite limits the size of a string, BLOB, or row to 64 KiB.
+The SQL generation command still prints a draft for review. To execute it, pass the draft
+to this runner explicitly.
+
+Backend code can use `validate_sql(sql)` to check the statement shape and
+`execute_read_only(sql)` to apply the execution rules and retrieve results.
+Run `python -m unittest discover -s tests` to verify the runner on a temporary database.
