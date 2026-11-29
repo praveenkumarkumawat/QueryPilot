@@ -87,3 +87,19 @@ Backend code calls `generate_text(prompt, instructions=...)` to get completed te
 
 Run `python -m unittest discover -s tests` from `backend` for the automated tests.
 They simulate API responses and run without credentials or a network connection.
+
+## Generate SQL from a question
+
+Set up the OpenAI environment variables above, then run these commands from `backend`.
+
+```sh
+python sample_data.py
+python -m app.services.sql_generator "How many orders were placed each month in 2025?"
+```
+
+QueryPilot sends the question and the sample database's schema to OpenAI. Table rows
+stay local. The command asks for a single SQLite `SELECT` query and prints the model's
+draft without validating or executing it. Backend code can call `generate_sql(question, schema)`
+with the result of `read_sqlite_schema(path)`.
+
+The automated tests use a real sample schema and simulated model responses.
