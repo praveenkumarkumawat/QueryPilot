@@ -66,6 +66,10 @@ db.sqlite3-journal
 /backend/sample.db
 /backend/sample.db-*
 
+# Frontend dependencies and build output
+/frontend/node_modules/
+/frontend/dist/
+
 # Flask stuff:
 instance/
 .webassets-cache
