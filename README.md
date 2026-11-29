@@ -130,3 +130,29 @@ to this runner explicitly.
 Backend code can use `validate_sql(sql)` to check the statement shape and
 `execute_read_only(sql)` to apply the execution rules and retrieve results.
 Run `python -m unittest discover -s tests` to verify the runner on a temporary database.
+
+## Run the sample dashboard
+
+The dashboard shows monthly orders and order status from the sample SQLite database.
+Both reports use fixed read-only queries and work without an OpenAI API key.
+
+In one terminal, with your Python environment active, start the backend from the repository root.
+
+```sh
+cd backend
+python -m pip install -r requirements.txt
+python sample_data.py
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+In a second terminal, use Node.js 22.12 or newer and start the frontend from the repository root.
+
+```sh
+cd frontend
+npm ci
+npm run dev
+```
+
+Open the local URL printed by Vite. Vite proxies `/api/reports` requests to the backend
+on port 8000. To verify the dashboard, run `npm test` and `npm run build` from `frontend`
+and `python -m pytest` from `backend`.
