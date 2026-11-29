@@ -50,3 +50,40 @@ and columns. For example, `order_items` has a two-column primary key and links t
 
 Backend code can call `extract_schema(connection)` with an existing SQLAlchemy connection
 to describe its default schema, or `read_sqlite_schema(path)` to inspect a local SQLite file.
+
+## Connect to the OpenAI API
+
+From the repository root, activate your Python environment and install the backend dependencies.
+
+```sh
+cd backend
+python -m pip install -r requirements.txt
+```
+
+Create an API key for your OpenAI project. Set `OPENAI_API_KEY` in your terminal session
+and set `OPENAI_MODEL` to a model your project can access. The examples use `gpt-5.4-mini`.
+The key prompt hides what you type and keeps the key out of shell history.
+[OpenAI API keys](https://platform.openai.com/api-keys) · [GPT-5.4 mini](https://developers.openai.com/api/docs/models/gpt-5.4-mini)
+
+**PowerShell**
+
+```powershell
+$env:OPENAI_API_KEY = [System.Net.NetworkCredential]::new('', (Read-Host -Prompt 'OpenAI API key' -AsSecureString)).Password
+$env:OPENAI_MODEL = 'gpt-5.4-mini'
+```
+
+**Bash**
+
+```bash
+read -rsp 'OpenAI API key: ' OPENAI_API_KEY
+echo
+export OPENAI_API_KEY
+export OPENAI_MODEL=gpt-5.4-mini
+```
+
+To check the connection, run `python -m app.services.openai_client` from `backend` in the
+same terminal. It sends one short prompt to the live API, which can incur API charges.
+Backend code calls `generate_text(prompt, instructions=...)` to get completed text.
+
+Run `python -m unittest discover -s tests` from `backend` for the automated tests.
+They simulate API responses and run without credentials or a network connection.
