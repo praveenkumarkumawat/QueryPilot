@@ -29,3 +29,24 @@ WHERE o.status = 'delivered'
 GROUP BY month
 ORDER BY month;
 ```
+
+## Inspect the sample database schema
+
+From `backend`, with your Python environment active, generate the sample database if needed
+and run the schema inspector. Install SQLAlchemy with `python -m pip install SQLAlchemy`
+if your environment does not already include it.
+
+```sh
+python sample_data.py
+python -m app.services.schema
+python -m unittest discover -s tests
+```
+
+The inspector opens `sample.db` in read-only mode and prints a JSON list of tables.
+Each table includes column names, SQL types, nullability as reported by the database,
+an ordered list of primary key columns, and any foreign keys with their target tables
+and columns. For example, `order_items` has a two-column primary key and links to both
+`orders` and `products`.
+
+Backend code can call `extract_schema(connection)` with an existing SQLAlchemy connection
+to describe its default schema, or `read_sqlite_schema(path)` to inspect a local SQLite file.
